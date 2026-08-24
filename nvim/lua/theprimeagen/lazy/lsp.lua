@@ -48,6 +48,7 @@ return {
                 "html",
                 "ts_ls",        -- or "tsserver" on older lspconfig
                 "html","cssls","jsonls","eslint",
+                "clangd",
             },
             handlers = {
                 function(server_name) -- default handler (optional)
@@ -111,6 +112,19 @@ return {
                         },
                     })
                 end,
+                ["clangd"] = function()
+                local lspconfig = require("lspconfig")
+                lspconfig.clangd.setup({
+                    capabilities = capabilities,
+                    cmd = { "clangd", "--background-index" },
+                    on_attach = function(client, bufnr)
+                    if client.server_capabilities.semanticTokensProvider then
+                        vim.lsp.semantic_tokens.start(bufnr, client.id)
+                    end
+                    end,
+                })
+                end,
+
             }
         })
 

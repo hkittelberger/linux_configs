@@ -1,5 +1,6 @@
 autostart
 Code
+Claude
 enchant
 evolution
 GIMP
@@ -20,10 +21,16 @@ Slack
 systemd
 tiling-assistant
 update-notifier
-xfce4
 yelp
+snyk
+astro
+yosyshq
+instantdb-prod-nodejs
+clerk
+dconf
 
 .gsd-keyboard.settings-ported
+.wrangler
 gnome-initial-setup-done
 GNOME-xdg-terminals.list
 mimeapps.list

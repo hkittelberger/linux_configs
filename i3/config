@@ -29,7 +29,7 @@ exec --no-startup-id dex --autostart --environment i3
 # xss-lock grabs a logind suspend inhibit lock and will use i3lock to lock the
 # screen before suspend. Use loginctl lock-session to lock your screen.
 # exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
-exec --no-startup-id xss-lock -- ~/.config/i3/lock.sh
+# exec --no-startup-id xss-lock -- ~/.config/i3/lock.sh
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
@@ -208,13 +208,21 @@ exec_always --no-startup-id $HOME/.config/polybar/launch.sh
 
 # Dunst notifications
 exec --no-startup-id dunst
+bindsym $mod+grave exec --no-startup-id dunstctl history-pop
+bindsym $mod+shift+grave exec --no-startup-id dunstctl close-all
+bindsym $mod+ctrl+space exec --no-startup-id dunstctl context
 
 #screenshot
 bindsym $mod+c exec flameshot gui
 
 #power settings
 bindsym $mod+Shift+v exec --no-startup-id ~/.config/rofi/applets/bin/powermenu.sh --opt3
+bindsym $mod+Shift+b exec --no-startup-id kitty -e btop
 bindsym $mod+Shift+x exec ~/.config/i3/lock.sh && systemctl suspend
+exec_always --no-startup-id xss-lock --transfer-sleep-lock -- ~/.config/i3/lock.sh
 
 #power manager
 exec_always --no-startup-id xfce4-power-manager
+
+#gnome keyring
+exec --no-startup-id /usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh

@@ -1,2 +1,2 @@
 #!/bin/bash
-feh --bg-fill "~/Pictures/wallpapers/alljojos.jpg"
+feh --bg-fill "$HOME/Pictures/wallpapers/alljojos.jpg"
